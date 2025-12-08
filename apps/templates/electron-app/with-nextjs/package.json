@@ -1,0 +1,37 @@
+{
+  "name": "usetemp-electron-app-with-nextjs",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"bun run dev:next\" \"bun run dev:ts\" \"bun run dev:electron\"",
+    "dev:electron": "wait-on http://localhost:3000 && wait-on dist-electron/main.js && cross-env NODE_ENV=development electron .",
+    "dev:next": "next dev",
+    "dev:ts": "tsc -p electron/tsconfig.json --watch",
+    "build:ts": "tsc -p electron/tsconfig.json",
+    "build:electron": "bun run build:ts && electron-builder",
+    "build:next": "next build",
+    "build": "concurrently \"bun run build:next\" \"bun run build:electron\"",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "next": "16.0.7",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^39.2.6",
+    "electron-builder": "^26.0.12",
+    "eslint": "^9",
+    "eslint-config-next": "16.0.7",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "wait-on": "^9.0.3"
+  }
+}
